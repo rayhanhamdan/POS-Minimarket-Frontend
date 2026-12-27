@@ -1,0 +1,23 @@
+{
+  // Standar penulisan source code
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+
+  // Menggunakan Prettier sebagai formatter utama
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "prettier.requireConfig": true,
+
+  // Membatasi ESLint pada JavaScript
+  "eslint.enable": true,
+  "eslint.validate": ["javascript"],
+  "eslint.format.enable": false,
+
+  // Menonaktifkan perbaikan ESLint otomatis saat menyimpan
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "never"
+  }
+}

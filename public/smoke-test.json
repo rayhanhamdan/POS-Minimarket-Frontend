@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "message": "Axios berhasil menerima JSON dari server lokal.",
+  "data": {
+    "application": "POS Minimarket",
+    "environment": "development"
+  }
+}

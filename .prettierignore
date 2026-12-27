@@ -1,0 +1,28 @@
+# Dependency proyek
+node_modules/
+
+# Hasil build dan testing
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Version control
+.git/
+
+# Dependency lockfile
+package-lock.json
+
+# File log
+logs/
+*.log
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Aset SVG dan file minified
+*.svg
+*.min.js
+*.min.css

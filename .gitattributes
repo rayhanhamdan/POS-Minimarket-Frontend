@@ -1,0 +1,24 @@
+# Normalisasi file teks menggunakan LF
+* text=auto eol=lf
+
+# Windows command scripts menggunakan CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Aset gambar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+
+# File font binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+
+# Dokumen dan arsip binary
+*.pdf binary
+*.zip binary

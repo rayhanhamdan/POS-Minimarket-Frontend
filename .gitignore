@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+dist-ssr/
+
+# Environment variables
+.env
+.env.*
+!/.env.example
+*.local
+
+# Log files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Cache dan hasil kompilasi
+.cache/
+.vite/
+.eslintcache
+.prettier-cache
+*.tsbuildinfo
+
+# Testing output
+coverage/
+test-results/
+playwright-report/
+
+# Deployment configuration lokal
+.vercel/
+
+# Editor configuration
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor temporary files
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
