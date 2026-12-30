@@ -1,0 +1,361 @@
+/* Menjaga konten agar tidak melampaui viewport */
+.ds-page-container,
+.ds-app-shell__body,
+.ds-app-shell__main,
+.ds-layout-preview-stack,
+.ds-layout-preview-card,
+.ds-cashier-layout__products,
+.ds-cashier-layout__cart,
+.ds-auth-layout__content {
+  min-width: 0;
+}
+
+.ds-page-container > *,
+.ds-layout-preview-grid > *,
+.ds-cashier-layout__grid > * {
+  min-width: 0;
+}
+
+.ds-layout-preview-card,
+.ds-page-header__content,
+.ds-auth-layout__card {
+  overflow-wrap: anywhere;
+}
+
+/* Utility grid reusable */
+.ds-responsive-grid,
+.ds-responsive-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+}
+
+.ds-responsive-grid > *,
+.ds-responsive-form-grid > * {
+  min-width: 0;
+}
+
+.ds-responsive-grid > *,
+.ds-responsive-form-grid input,
+.ds-responsive-form-grid textarea,
+.ds-responsive-form-grid select {
+  max-width: 100%;
+}
+
+.ds-responsive-span-full {
+  grid-column: 1 / -1;
+}
+
+/* Utility action yang dapat berpindah baris */
+.ds-responsive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+.ds-responsive-actions > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Application shell menggunakan pendekatan mobile-first */
+.ds-app-shell,
+.ds-app-shell[data-sidebar-collapsed='true'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ds-app-shell__sidebar,
+.ds-desktop-sidebar-toggle {
+  display: none;
+}
+
+.ds-mobile-nav-toggle {
+  display: inline-flex;
+}
+
+.ds-page-container {
+  width: 100%;
+  padding: var(--ds-content-padding-mobile);
+}
+
+/* Header tidak boleh memaksa konten keluar viewport */
+.ds-layout-header {
+  gap: var(--ds-space-2);
+  padding-inline: var(--ds-space-3);
+}
+
+.ds-layout-header__leading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ds-layout-header__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-layout-header__actions {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 60%;
+}
+
+.ds-layout-header__actions > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ds-layout-header__actions select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Drawer mengikuti ukuran viewport */
+.ds-mobile-navigation {
+  width: min(86vw, var(--ds-sidebar-width));
+  max-width: 100%;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+.ds-mobile-navigation > .ds-sidebar {
+  min-height: 0;
+}
+
+.ds-mobile-navigation .ds-sidebar__nav {
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+/* Page header dan breadcrumb dapat membungkus konten */
+.ds-page-header {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ds-space-3);
+}
+
+.ds-page-header__actions {
+  width: 100%;
+}
+
+.ds-page-header__actions > * {
+  max-width: 100%;
+}
+
+.ds-breadcrumb ol,
+.ds-breadcrumb li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Dashboard menggunakan satu kolom pada mobile */
+.ds-layout-preview-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ds-layout-preview-toolbar {
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+}
+
+.ds-layout-preview-toolbar > button {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Area kasir ditumpuk pada viewport kecil */
+.ds-cashier-layout__grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.ds-cashier-layout__cart {
+  position: static;
+  width: 100%;
+}
+
+.ds-layout-preview-product {
+  overflow-wrap: anywhere;
+}
+
+.ds-layout-preview-product-icon {
+  min-height: 72px;
+}
+
+.ds-layout-preview-product h3 {
+  font-size: var(--ds-font-size-small);
+  line-height: var(--ds-line-height-small);
+}
+
+/* Autentikasi mengikuti lebar layar */
+.ds-auth-layout {
+  min-width: 0;
+}
+
+.ds-auth-layout__content {
+  width: min(100%, 28rem);
+}
+
+.ds-auth-layout__card {
+  width: 100%;
+  min-width: 0;
+  padding: var(--ds-card-padding-compact);
+}
+
+/* Tabel hanya bergulir pada kontainer tabel */
+.ds-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.ds-pagination,
+.ds-pagination__actions {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ds-pagination__summary {
+  overflow-wrap: anywhere;
+}
+
+/* Memperbesar area sentuh pada perangkat touch */
+@media (pointer: coarse) {
+  .ds-sidebar-item,
+  .ds-layout-icon-button {
+    min-height: var(--ds-control-height-md);
+  }
+
+  .ds-layout-icon-button {
+    min-width: var(--ds-control-height-md);
+  }
+
+  .ds-layout-preview-toolbar > button {
+    min-height: var(--ds-control-height-md);
+  }
+}
+
+/* Product grid mobile mulai 360px */
+@media (min-width: 360px) {
+  .ds-cashier-layout__products .ds-layout-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet kecil */
+@media (min-width: 640px) {
+  .ds-responsive-grid,
+  .ds-responsive-form-grid,
+  .ds-layout-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-cashier-layout__products .ds-layout-preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ds-page-container {
+    padding: var(--ds-content-padding-tablet);
+  }
+
+  .ds-page-header {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .ds-page-header__actions {
+    width: auto;
+  }
+
+  .ds-layout-header {
+    padding-inline: var(--ds-space-4);
+  }
+
+  .ds-layout-preview-toolbar > button {
+    flex: 0 1 auto;
+  }
+
+  .ds-layout-preview-product-icon {
+    min-height: 80px;
+  }
+
+  .ds-auth-layout__card {
+    padding: var(--ds-card-padding-standard);
+  }
+}
+
+/* Tablet besar */
+@media (min-width: 768px) {
+  .ds-responsive-grid,
+  .ds-layout-preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ds-layout-header__actions {
+    max-width: 65%;
+  }
+
+  .ds-page-header {
+    gap: var(--ds-space-4);
+  }
+}
+
+/* Desktop dan laptop */
+@media (min-width: 1024px) {
+  .ds-app-shell {
+    grid-template-columns: var(--ds-sidebar-width) minmax(0, 1fr);
+  }
+
+  .ds-app-shell[data-sidebar-collapsed='true'] {
+    grid-template-columns: var(--ds-sidebar-width-collapsed) minmax(0, 1fr);
+  }
+
+  .ds-app-shell__sidebar {
+    display: block;
+  }
+
+  .ds-desktop-sidebar-toggle {
+    display: inline-flex;
+  }
+
+  .ds-mobile-nav-toggle {
+    display: none;
+  }
+
+  .ds-page-container {
+    padding: var(--ds-content-padding-desktop);
+  }
+
+  .ds-cashier-layout__grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .ds-cashier-layout__cart {
+    position: sticky;
+    top: calc(var(--ds-header-height) + var(--ds-space-4));
+  }
+}
+
+/* Desktop lebar */
+@media (min-width: 1280px) {
+  .ds-responsive-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ds-cashier-layout__grid {
+    gap: var(--ds-space-6);
+  }
+
+  .ds-layout-preview-product h3 {
+    font-size: var(--ds-font-size-body);
+    line-height: var(--ds-line-height-body);
+  }
+}

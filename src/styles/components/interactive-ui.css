@@ -1,0 +1,274 @@
+@layer components {
+  /* Checkbox dan Radio */
+  .ds-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    width: fit-content;
+    min-height: var(--ds-control-height-sm);
+    color: var(--ds-color-text-primary);
+    font-size: var(--ds-font-size-small);
+    cursor: pointer;
+  }
+
+  .ds-checkbox input,
+  .ds-radio input {
+    flex-shrink: 0;
+    width: var(--ds-space-4);
+    height: var(--ds-space-4);
+    margin: 0;
+    accent-color: var(--ds-color-primary);
+  }
+
+  .ds-choice--disabled {
+    cursor: not-allowed;
+    color: var(--ds-color-text-secondary);
+  }
+
+  /* Switch */
+  .ds-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    width: fit-content;
+    min-height: var(--ds-control-height-sm);
+    font-size: var(--ds-font-size-small);
+    cursor: pointer;
+  }
+
+  .ds-switch__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .ds-switch__track {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--ds-space-10);
+    height: var(--ds-space-6);
+    border: 1px solid var(--ds-color-border-interactive);
+    border-radius: var(--ds-radius-full);
+    background-color: var(--ds-color-border-interactive);
+    transition: background-color var(--ds-motion-button) var(--ds-easing-standard);
+  }
+
+  .ds-switch__track::after {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 3px;
+    width: var(--ds-space-4);
+    height: var(--ds-space-4);
+    transform: translateY(-50%);
+    border-radius: var(--ds-radius-full);
+    background-color: var(--ds-color-surface);
+    content: '';
+    transition: inset-inline-start var(--ds-motion-button) var(--ds-easing-standard);
+  }
+
+  .ds-switch__input:checked + .ds-switch__track {
+    border-color: var(--ds-color-primary);
+    background-color: var(--ds-color-primary);
+  }
+
+  .ds-switch__input:checked + .ds-switch__track::after {
+    inset-inline-start: calc(100% - var(--ds-space-4) - 3px);
+    background-color: var(--ds-color-primary-foreground);
+  }
+
+  .ds-switch__input:focus-visible + .ds-switch__track {
+    outline: 2px solid var(--ds-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ds-switch__input:disabled + .ds-switch__track {
+    opacity: 0.65;
+  }
+
+  .ds-switch.ds-choice--disabled {
+    cursor: not-allowed;
+  }
+
+  /* Select */
+  .ds-select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Dropdown disclosure */
+  .ds-dropdown {
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+  }
+
+  .ds-dropdown__panel {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + var(--ds-space-1));
+    inset-inline-start: 0;
+    display: grid;
+    min-width: 100%;
+    width: max-content;
+    max-width: min(18rem, 80vw);
+    padding: var(--ds-space-1);
+    border: 1px solid var(--ds-color-border);
+    border-radius: var(--ds-radius-md);
+    background-color: var(--ds-color-surface);
+    box-shadow: var(--ds-shadow-md);
+  }
+
+  .ds-dropdown__item {
+    min-height: var(--ds-control-height-sm);
+    padding: var(--ds-space-2) var(--ds-space-3);
+    border-radius: var(--ds-radius-sm);
+    color: var(--ds-color-text-primary);
+    text-align: start;
+    font-size: var(--ds-font-size-small);
+  }
+
+  .ds-dropdown__item:not(:disabled):hover,
+  .ds-dropdown__item:not(:disabled):focus-visible {
+    background-color: var(--ds-color-surface-muted);
+  }
+
+  .ds-dropdown__item--danger {
+    color: var(--ds-color-error);
+  }
+
+  .ds-dropdown__item:disabled {
+    color: var(--ds-color-text-secondary);
+    cursor: not-allowed;
+  }
+
+  /* Dialog dan Confirm Dialog */
+  .ds-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(32rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--ds-color-border);
+    border-radius: var(--ds-radius-xl);
+    background-color: var(--ds-color-surface);
+    color: var(--ds-color-text-primary);
+    box-shadow: var(--ds-shadow-xl);
+  }
+
+  .ds-dialog::backdrop {
+    background-color: color-mix(in srgb, var(--ds-slate-900) 60%, transparent);
+  }
+
+  .ds-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ds-space-3);
+    padding: var(--ds-space-6);
+    border-bottom: 1px solid var(--ds-color-border);
+  }
+
+  .ds-dialog__description {
+    margin-top: var(--ds-space-2);
+    color: var(--ds-color-text-secondary);
+    font-size: var(--ds-font-size-small);
+  }
+
+  .ds-dialog__body {
+    padding: var(--ds-space-6);
+  }
+
+  .ds-dialog__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--ds-space-2);
+    padding: var(--ds-space-4) var(--ds-space-6);
+    border-top: 1px solid var(--ds-color-border);
+  }
+
+  .ds-confirm-dialog {
+    width: min(28rem, calc(100% - 2rem));
+  }
+
+  /* Toast notification */
+  .ds-toast {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ds-space-3);
+    width: 100%;
+    max-width: 26rem;
+    padding: var(--ds-space-4);
+    border: 1px solid currentColor;
+    border-radius: var(--ds-radius-lg);
+    box-shadow: var(--ds-shadow-sm);
+  }
+
+  .ds-toast--success {
+    background-color: var(--ds-color-success-background);
+    color: var(--ds-color-success);
+  }
+
+  .ds-toast--warning {
+    background-color: var(--ds-color-warning-background);
+    color: var(--ds-color-warning);
+  }
+
+  .ds-toast--error {
+    background-color: var(--ds-color-error-background);
+    color: var(--ds-color-error);
+  }
+
+  .ds-toast--info {
+    background-color: var(--ds-color-info-background);
+    color: var(--ds-color-info);
+  }
+
+  .ds-toast__title {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .ds-toast__message {
+    margin-top: var(--ds-space-1);
+    font-size: var(--ds-font-size-small);
+  }
+
+  .ds-toast .ds-button {
+    color: inherit;
+  }
+
+  /* Tooltip */
+  .ds-tooltip {
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+  }
+
+  .ds-tooltip__content {
+    position: absolute;
+    z-index: 30;
+    top: 100%;
+    inset-inline-start: 0;
+    width: max-content;
+    max-width: min(14rem, 60vw);
+    padding: var(--ds-space-2) var(--ds-space-3);
+    border: 1px solid var(--ds-color-border);
+    border-radius: var(--ds-radius-sm);
+    background-color: var(--ds-color-surface);
+    color: var(--ds-color-text-primary);
+    font-size: var(--ds-font-size-caption);
+    box-shadow: var(--ds-shadow-md);
+  }
+
+  /* Form validation feedback */
+  .ds-form-error {
+    color: var(--ds-color-error);
+    font-size: var(--ds-font-size-small);
+    line-height: var(--ds-line-height-small);
+  }
+}

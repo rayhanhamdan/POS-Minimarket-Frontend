@@ -1,0 +1,63 @@
+@layer base {
+  /* Menggunakan typography yang konsisten pada kontrol */
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  /* Menentukan warna dasar kontrol input */
+  input,
+  select,
+  textarea {
+    color: var(--ds-color-text-primary);
+    accent-color: var(--ds-color-primary);
+  }
+
+  /* Menyesuaikan background kontrol teks */
+  input:not(
+    [type='checkbox'],
+    [type='radio'],
+    [type='range'],
+    [type='color'],
+    [type='file'],
+    [type='button'],
+    [type='submit'],
+    [type='reset'],
+    [type='image'],
+    [type='hidden']
+  ),
+  select,
+  textarea {
+    background-color: var(--ds-color-surface);
+  }
+
+  /* Memastikan placeholder tetap terbaca */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ds-color-text-secondary);
+    opacity: 1;
+  }
+
+  /* Membatasi resize textarea secara vertikal */
+  textarea {
+    resize: vertical;
+  }
+
+  /* Menentukan cursor kontrol interaktif */
+  button:not(:disabled),
+  select:not(:disabled),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Menampilkan status disabled */
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+}

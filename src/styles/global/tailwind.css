@@ -1,0 +1,90 @@
+/* Mengikuti atribut tema aplikasi */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  /* Semantic color utilities */
+  --color-primary: var(--ds-color-primary);
+  --color-primary-hover: var(--ds-color-primary-hover);
+  --color-primary-foreground: var(--ds-color-primary-foreground);
+
+  --color-background: var(--ds-color-background);
+  --color-surface: var(--ds-color-surface);
+  --color-surface-muted: var(--ds-color-surface-muted);
+
+  --color-text-primary: var(--ds-color-text-primary);
+  --color-text-secondary: var(--ds-color-text-secondary);
+
+  --color-border: var(--ds-color-border);
+  --color-border-interactive: var(--ds-color-border-interactive);
+  --color-focus-ring: var(--ds-color-focus-ring);
+
+  --color-success: var(--ds-color-success);
+  --color-success-background: var(--ds-color-success-background);
+  --color-warning: var(--ds-color-warning);
+  --color-warning-background: var(--ds-color-warning-background);
+  --color-error: var(--ds-color-error);
+  --color-error-background: var(--ds-color-error-background);
+  --color-info: var(--ds-color-info);
+  --color-info-background: var(--ds-color-info-background);
+
+  /* Typography utilities */
+  --font-sans: var(--ds-font-family-sans);
+
+  --text-display: var(--ds-font-size-display);
+  --text-display--line-height: var(--ds-line-height-display);
+
+  --text-h1: var(--ds-font-size-h1);
+  --text-h1--line-height: var(--ds-line-height-h1);
+
+  --text-h2: var(--ds-font-size-h2);
+  --text-h2--line-height: var(--ds-line-height-h2);
+
+  --text-h3: var(--ds-font-size-h3);
+  --text-h3--line-height: var(--ds-line-height-h3);
+
+  --text-h4: var(--ds-font-size-h4);
+  --text-h4--line-height: var(--ds-line-height-h4);
+
+  --text-body: var(--ds-font-size-body);
+  --text-body--line-height: var(--ds-line-height-body);
+
+  --text-small: var(--ds-font-size-small);
+  --text-small--line-height: var(--ds-line-height-small);
+
+  --text-caption: var(--ds-font-size-caption);
+  --text-caption--line-height: var(--ds-line-height-caption);
+
+  --font-weight-regular: var(--ds-font-weight-regular);
+  --font-weight-medium: var(--ds-font-weight-medium);
+  --font-weight-semibold: var(--ds-font-weight-semibold);
+  --font-weight-bold: var(--ds-font-weight-bold);
+
+  /* Radius utilities */
+  --radius-ds-none: var(--ds-radius-none);
+  --radius-ds-xs: var(--ds-radius-xs);
+  --radius-ds-sm: var(--ds-radius-sm);
+  --radius-ds-md: var(--ds-radius-md);
+  --radius-ds-lg: var(--ds-radius-lg);
+  --radius-ds-xl: var(--ds-radius-xl);
+  --radius-ds-full: var(--ds-radius-full);
+
+  /* Shadow utilities */
+  --shadow-ds-none: var(--ds-shadow-none);
+  --shadow-ds-sm: var(--ds-shadow-sm);
+  --shadow-ds-md: var(--ds-shadow-md);
+  --shadow-ds-lg: var(--ds-shadow-lg);
+  --shadow-ds-xl: var(--ds-shadow-xl);
+
+  /* Layout and control utilities */
+  --spacing-sidebar: var(--ds-sidebar-width);
+  --spacing-sidebar-collapsed: var(--ds-sidebar-width-collapsed);
+  --spacing-header: var(--ds-header-height);
+
+  --spacing-control-sm: var(--ds-control-height-sm);
+  --spacing-control-md: var(--ds-control-height-md);
+  --spacing-control-lg: var(--ds-control-height-lg);
+
+  --spacing-section: var(--ds-section-gap);
+  --spacing-content: var(--ds-content-padding-desktop);
+  --spacing-content-mobile: var(--ds-content-padding-mobile);
+}

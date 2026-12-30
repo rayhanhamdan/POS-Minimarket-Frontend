@@ -1,2 +1,27 @@
-/* Memuat Tailwind CSS sebagai styling global */
+/* Memuat Tailwind CSS */
 @import 'tailwindcss';
+
+/* Memuat design token dan tema */
+@import './styles/tokens/index.css';
+@import './styles/theme/theme.css';
+
+/* Memuat styling global */
+@import './styles/global/tailwind.css';
+@import './styles/global/base.css';
+@import './styles/global/forms.css';
+@import './styles/global/interactions.css';
+
+/* Memuat styling reusable components */
+@import './styles/components/basic-ui.css';
+@import './styles/components/interactive-ui.css';
+@import './styles/components/data-display.css';
+@import './styles/components/layout.css';
+
+/* Memuat penyesuaian responsive */
+@import './styles/responsive/responsive.css';
+
+/* Memuat penyesuaian accessibility */
+@import './styles/accessibility/accessibility.css';
+
+/* Memuat styling design system showcase */
+@import './styles/showcase/showcase.css';

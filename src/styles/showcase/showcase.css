@@ -1,0 +1,189 @@
+/* Panel utama design system */
+.ds-showcase-panel {
+  display: grid;
+  min-width: 0;
+  gap: var(--ds-space-4);
+  padding: var(--ds-card-padding-standard);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-surface);
+  overflow-wrap: anywhere;
+}
+
+.ds-showcase-panel h2,
+.ds-showcase-panel h3,
+.ds-showcase-stack h2 {
+  margin: 0;
+}
+
+.ds-showcase-stack {
+  display: grid;
+  min-width: 0;
+  gap: var(--ds-space-4);
+}
+
+/* Ringkasan component baseline */
+.ds-showcase-stats {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ds-showcase-stat-label {
+  margin: 0;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-small);
+}
+
+.ds-showcase-stat-value {
+  color: var(--ds-color-primary);
+  font-size: var(--ds-font-size-h1);
+  font-weight: var(--ds-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Navigasi kategori */
+.ds-showcase-category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+}
+
+.ds-showcase-category-nav > button {
+  max-width: 100%;
+}
+
+/* Pencarian katalog */
+.ds-showcase-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--ds-space-3);
+}
+
+.ds-showcase-search-field {
+  display: grid;
+  flex: 1 1 16rem;
+  min-width: 0;
+  gap: var(--ds-space-2);
+}
+
+.ds-showcase-search-field > input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ds-control-height-md);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 1px solid var(--ds-color-border-interactive);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text-primary);
+}
+
+.ds-showcase-description {
+  margin: 0;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-small);
+}
+
+/* Katalog komponen */
+.ds-showcase-catalog-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+}
+
+.ds-showcase-group {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-4);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface-muted);
+}
+
+.ds-showcase-group > ul {
+  display: grid;
+  gap: var(--ds-space-1);
+  margin: 0;
+  padding-inline-start: var(--ds-space-5);
+}
+
+.ds-showcase-component-name {
+  color: var(--ds-color-text-primary);
+  font-size: var(--ds-font-size-small);
+}
+
+/* Preview semantic colors */
+.ds-showcase-color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--ds-space-4);
+}
+
+.ds-showcase-color-item {
+  display: grid;
+  min-width: 0;
+  gap: var(--ds-space-2);
+}
+
+.ds-showcase-color-item > code {
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-caption);
+  overflow-wrap: anywhere;
+}
+
+.ds-showcase-swatch {
+  width: 100%;
+  min-height: 64px;
+  border: 1px solid var(--ds-color-border-interactive);
+  border-radius: var(--ds-radius-md);
+}
+
+/* Preview typography dan spacing */
+.ds-showcase-typography-item {
+  display: grid;
+  gap: var(--ds-space-1);
+  padding-block: var(--ds-space-2);
+  border-bottom: 1px solid var(--ds-color-border);
+}
+
+.ds-showcase-typography-item > p {
+  margin: 0;
+  color: var(--ds-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.ds-showcase-spacing-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+.ds-showcase-spacing-bar {
+  display: block;
+  height: 12px;
+  max-width: 100%;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-primary);
+}
+
+/* Menyesuaikan showcase pada tablet dan desktop */
+@media (min-width: 640px) {
+  .ds-showcase-stats,
+  .ds-showcase-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ds-showcase-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .ds-showcase-panel {
+    padding: var(--ds-card-padding-compact);
+  }
+}
