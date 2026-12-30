@@ -1,0 +1,89 @@
+/* Menjaga posisi konten ketika menerima fokus */
+html {
+  scroll-padding-block-start: calc(var(--ds-header-height) + var(--ds-space-2));
+}
+
+/* Menampilkan indikator fokus untuk navigasi keyboard */
+:is(
+  a[href],
+  button,
+  input:not([type='hidden']),
+  select,
+  textarea,
+  summary,
+  [tabindex]
+):focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Menjaga skip navigation tetap mudah ditemukan */
+.ds-layout-skip-link {
+  max-width: calc(100% - var(--ds-space-4));
+  overflow-wrap: anywhere;
+}
+
+.ds-layout-skip-link:focus,
+.ds-layout-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Menjaga target konten yang menerima fokus */
+.ds-accessible-content {
+  min-width: 0;
+  scroll-margin-block-start: var(--ds-space-2);
+}
+
+/* Menghormati preferensi pengurangan animasi */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .ds-layout-skip-link {
+    transition: none;
+  }
+}
+
+/* Mendukung mode warna kontras tinggi dari sistem */
+@media (forced-colors: active) {
+  :is(
+    a[href],
+    button,
+    input:not([type='hidden']),
+    select,
+    textarea,
+    summary,
+    [tabindex]
+  ):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .ds-layout-skip-link {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  :where(.ds-sidebar-item)[aria-current='page'] {
+    border: 1px solid Highlight;
+    font-weight: var(--ds-font-weight-bold);
+  }
+
+  .ds-layout-icon-button {
+    border-color: ButtonText;
+  }
+
+  :where(.ds-auth-layout__card, .ds-cashier-layout__cart, .ds-mobile-navigation, .ds-table-scroll) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  :where(button, input, select, textarea):disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}

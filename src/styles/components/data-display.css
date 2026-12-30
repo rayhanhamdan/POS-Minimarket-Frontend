@@ -1,0 +1,205 @@
+@layer components {
+  /* Container tabel responsif */
+  .ds-table-scroll {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid var(--ds-color-border);
+    border-radius: var(--ds-radius-lg);
+    background-color: var(--ds-color-surface);
+  }
+
+  .ds-data-table {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-size: var(--ds-font-size-small);
+    line-height: var(--ds-line-height-small);
+    color: var(--ds-color-text-primary);
+  }
+
+  /* Header dan cell tabel */
+  .ds-table-header {
+    background-color: var(--ds-color-surface-muted);
+    color: var(--ds-color-text-secondary);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .ds-table-header th {
+    border-bottom: 1px solid var(--ds-color-border);
+  }
+
+  .ds-table-cell {
+    padding: var(--ds-space-3) var(--ds-space-4);
+    vertical-align: middle;
+  }
+
+  .ds-table-cell--start {
+    text-align: start;
+  }
+
+  .ds-table-cell--center {
+    text-align: center;
+  }
+
+  .ds-table-cell--end {
+    text-align: end;
+  }
+
+  /* Baris dan hover state */
+  .ds-table-row:not(:last-child) {
+    border-bottom: 1px solid var(--ds-color-border);
+  }
+
+  .ds-table-row:hover {
+    background-color: var(--ds-color-surface-muted);
+  }
+
+  .ds-table-row th[scope='row'] {
+    font-weight: var(--ds-font-weight-medium);
+  }
+
+  /* Pagination */
+  .ds-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-space-3);
+  }
+
+  .ds-pagination__summary {
+    color: var(--ds-color-text-secondary);
+    font-size: var(--ds-font-size-small);
+    font-variant-numeric: var(--ds-font-numeric);
+  }
+
+  .ds-pagination__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-space-1);
+  }
+
+  /* Search dan Filter */
+  .ds-search,
+  .ds-filter {
+    display: grid;
+    min-width: 0;
+    gap: var(--ds-space-2);
+  }
+
+  .ds-search__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+  }
+
+  .ds-search__controls input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ds-search input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  /* Summary Card */
+  .ds-summary-card {
+    display: grid;
+    align-content: start;
+    gap: var(--ds-space-2);
+  }
+
+  .ds-summary-card__title {
+    color: var(--ds-color-text-secondary);
+    font-size: var(--ds-font-size-small);
+    font-weight: var(--ds-font-weight-medium);
+    line-height: var(--ds-line-height-small);
+  }
+
+  .ds-summary-card__value {
+    color: var(--ds-color-text-primary);
+    font-size: var(--ds-font-size-h2);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-line-height-h2);
+    font-variant-numeric: var(--ds-font-numeric);
+    overflow-wrap: anywhere;
+  }
+
+  .ds-summary-card__description {
+    color: var(--ds-color-text-secondary);
+    font-size: var(--ds-font-size-caption);
+    line-height: var(--ds-line-height-caption);
+  }
+
+  /* Skeleton Loading */
+  .ds-skeleton {
+    display: block;
+    background-color: var(--ds-color-surface-muted);
+    border-radius: var(--ds-radius-md);
+  }
+
+  .ds-skeleton--text {
+    width: 100%;
+    min-height: var(--ds-space-4);
+  }
+
+  .ds-skeleton--rect {
+    width: 100%;
+    min-height: var(--ds-space-12);
+  }
+
+  .ds-skeleton--circle {
+    width: var(--ds-space-10);
+    height: var(--ds-space-10);
+    border-radius: var(--ds-radius-full);
+  }
+
+  /* Menjalankan animasi hanya jika diizinkan */
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-skeleton {
+      animation: ds-skeleton-pulse 1400ms ease-in-out infinite;
+    }
+  }
+
+  /* Tampilan kondisi kosong dan kesalahan */
+  .ds-empty-state,
+  .ds-error-state {
+    display: grid;
+    justify-items: center;
+    gap: var(--ds-space-4);
+    padding: var(--ds-space-8) var(--ds-space-4);
+    text-align: center;
+  }
+
+  .ds-state-title {
+    color: var(--ds-color-text-primary);
+    font-size: var(--ds-font-size-h4);
+    line-height: var(--ds-line-height-h4);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .ds-state-description {
+    margin-top: var(--ds-space-2);
+    color: var(--ds-color-text-secondary);
+    font-size: var(--ds-font-size-small);
+    line-height: var(--ds-line-height-small);
+  }
+
+  .ds-error-state .ds-state-title {
+    color: var(--ds-color-error);
+  }
+}
+
+/* Animasi skeleton */
+@keyframes ds-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}

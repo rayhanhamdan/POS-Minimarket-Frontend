@@ -1,0 +1,17 @@
+:root {
+  /* Tingkatan bayangan Light Mode */
+  --ds-shadow-none: none;
+  --ds-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --ds-shadow-md: 0 4px 8px rgb(15 23 42 / 0.08);
+  --ds-shadow-lg: 0 8px 16px rgb(15 23 42 / 0.12);
+  --ds-shadow-xl: 0 16px 32px rgb(15 23 42 / 0.16);
+}
+
+:root[data-theme='dark'] {
+  /* Tingkatan bayangan Dark Mode */
+  --ds-shadow-none: none;
+  --ds-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.2);
+  --ds-shadow-md: 0 4px 8px rgb(0 0 0 / 0.25);
+  --ds-shadow-lg: 0 8px 16px rgb(0 0 0 / 0.3);
+  --ds-shadow-xl: 0 16px 32px rgb(0 0 0 / 0.4);
+}

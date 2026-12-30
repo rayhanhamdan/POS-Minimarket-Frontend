@@ -1,0 +1,36 @@
+:root {
+  /* Skala jarak berbasis 4 piksel */
+  --ds-space-0: 0;
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.25rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-8: 2rem;
+  --ds-space-10: 2.5rem;
+  --ds-space-12: 3rem;
+  --ds-space-16: 4rem;
+
+  /* Ukuran application layout */
+  --ds-sidebar-width: 16rem;
+  --ds-sidebar-width-collapsed: 4.5rem;
+  --ds-header-height: 4rem;
+
+  /* Padding area konten */
+  --ds-content-padding-desktop: var(--ds-space-6);
+  --ds-content-padding-tablet: var(--ds-space-4);
+  --ds-content-padding-mobile: var(--ds-space-4);
+
+  /* Padding dan jarak antarkomponen */
+  --ds-card-padding-compact: var(--ds-space-4);
+  --ds-card-padding-standard: var(--ds-space-6);
+  --ds-section-gap: var(--ds-space-6);
+  --ds-component-gap-sm: var(--ds-space-2);
+  --ds-component-gap-md: var(--ds-space-4);
+
+  /* Tinggi komponen interaktif */
+  --ds-control-height-sm: 2.25rem;
+  --ds-control-height-md: 2.75rem;
+  --ds-control-height-lg: 3rem;
+}

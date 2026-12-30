@@ -1,0 +1,25 @@
+:root {
+  /* Durasi dasar animasi */
+  --ds-duration-none: 0ms;
+  --ds-duration-fast: 150ms;
+  --ds-duration-standard: 200ms;
+
+  /* Kurva transisi standar */
+  --ds-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Durasi interaksi komponen */
+  --ds-motion-hover: var(--ds-duration-fast);
+  --ds-motion-button: var(--ds-duration-fast);
+  --ds-motion-dropdown: var(--ds-duration-fast);
+  --ds-motion-modal: var(--ds-duration-standard);
+  --ds-motion-sidebar: var(--ds-duration-standard);
+  --ds-motion-theme: var(--ds-duration-standard);
+}
+
+/* Mengikuti preferensi pengurangan animasi pengguna */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: var(--ds-duration-none);
+    --ds-duration-standard: var(--ds-duration-none);
+  }
+}

@@ -1,0 +1,26 @@
+@layer base {
+  /* Menampilkan indikator fokus untuk navigasi keyboard */
+  :where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ds-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Menyesuaikan warna seleksi teks */
+  ::selection {
+    background-color: var(--ds-color-primary);
+    color: var(--ds-color-primary-foreground);
+  }
+
+  /* Menyesuaikan scrollbar dengan tema aplikasi */
+  :root {
+    scrollbar-color: var(--ds-color-border-interactive) var(--ds-color-background);
+    scrollbar-width: auto;
+  }
+
+  /* Menghindari scrolling animasi saat reduced motion aktif */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

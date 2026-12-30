@@ -1,0 +1,61 @@
+:root {
+  /* Warna primary Light Mode */
+  --ds-color-primary: var(--ds-emerald-700);
+  --ds-color-primary-hover: var(--ds-emerald-800);
+  --ds-color-primary-foreground: var(--ds-white);
+
+  /* Warna background dan surface */
+  --ds-color-background: var(--ds-slate-50);
+  --ds-color-surface: var(--ds-white);
+  --ds-color-surface-muted: var(--ds-slate-100);
+
+  /* Warna teks */
+  --ds-color-text-primary: var(--ds-slate-900);
+  --ds-color-text-secondary: var(--ds-slate-600);
+
+  /* Warna border dan focus */
+  --ds-color-border: var(--ds-slate-300);
+  --ds-color-border-interactive: var(--ds-slate-500);
+  --ds-color-focus-ring: var(--ds-emerald-700);
+
+  /* Warna status */
+  --ds-color-success: var(--ds-emerald-800);
+  --ds-color-success-background: var(--ds-emerald-100);
+  --ds-color-warning: var(--ds-amber-800);
+  --ds-color-warning-background: var(--ds-amber-100);
+  --ds-color-error: var(--ds-red-700);
+  --ds-color-error-background: var(--ds-red-100);
+  --ds-color-info: var(--ds-blue-700);
+  --ds-color-info-background: var(--ds-blue-100);
+}
+
+:root[data-theme='dark'] {
+  /* Warna primary Dark Mode */
+  --ds-color-primary: var(--ds-emerald-400);
+  --ds-color-primary-hover: var(--ds-emerald-300);
+  --ds-color-primary-foreground: var(--ds-emerald-950);
+
+  /* Warna background dan surface */
+  --ds-color-background: var(--ds-slate-900);
+  --ds-color-surface: var(--ds-slate-800);
+  --ds-color-surface-muted: var(--ds-slate-700);
+
+  /* Warna teks */
+  --ds-color-text-primary: var(--ds-slate-50);
+  --ds-color-text-secondary: var(--ds-slate-400);
+
+  /* Warna border dan focus */
+  --ds-color-border: var(--ds-slate-700);
+  --ds-color-border-interactive: var(--ds-slate-400);
+  --ds-color-focus-ring: var(--ds-emerald-400);
+
+  /* Warna status */
+  --ds-color-success: var(--ds-emerald-300);
+  --ds-color-success-background: var(--ds-emerald-900);
+  --ds-color-warning: var(--ds-amber-300);
+  --ds-color-warning-background: var(--ds-amber-950);
+  --ds-color-error: var(--ds-red-300);
+  --ds-color-error-background: var(--ds-red-950);
+  --ds-color-info: var(--ds-blue-300);
+  --ds-color-info-background: var(--ds-blue-950);
+}
